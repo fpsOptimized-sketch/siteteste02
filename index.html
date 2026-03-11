@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOTEAI - Bloco de Notas com IA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="light-mode">
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>NOTEAI</span>
+            </div>
+        </div>
+        <div class="nav-actions">
+            <button id="new-note-btn" class="btn btn-primary" title="Nova Nota (Ctrl+N)">
+                <i class="fas fa-plus"></i> <span>Nova Nota</span>
+            </button>
+            <button id="ai-correct-btn" class="btn btn-ai" title="Corrigir com IA">
+                <i class="fas fa-sparkles"></i> <span>Corrigir com IA</span>
+            </button>
+            <button id="theme-toggle" class="btn btn-icon">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>Suas Notas</h3>
+            </div>
+            <div id="notes-list" class="notes-list">
+                </div>
+        </aside>
+
+        <section class="editor-section">
+            <div class="editor-header">
+                <input type="text" id="note-title" placeholder="Título da nota..." spellcheck="false">
+                <div class="editor-controls">
+                    <button id="download-txt" class="btn btn-secondary" title="Baixar TXT">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    <button id="save-note-btn" class="btn btn-secondary" title="Salvar (Ctrl+S)">
+                        <i class="fas fa-save"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <textarea id="main-editor" placeholder="Comece a escrever sua ideia aqui..."></textarea>
+            
+            <div class="editor-footer">
+                <div class="stats">
+                    <span id="char-count">0 caracteres</span>
+                    <span class="separator">|</span>
+                    <span id="word-count">0 palavras</span>
+                </div>
+                <div class="status-indicator" id="status-msg"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="ai-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-wand-magic-sparkles"></i> Revisão Inteligente</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="ai-comparison-grid">
+                <div class="comparison-col">
+                    <label>Original</label>
+                    <div id="original-text-view" class="text-display"></div>
+                </div>
+                <div class="comparison-col">
+                    <label>Sugerido pela IA</label>
+                    <div id="ai-corrected-view" class="text-display"></div>
+                    <div id="ai-loading" class="loading-overlay hidden">
+                        <div class="spinner"></div>
+                        <p>Corrigindo texto...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="copy-ai-btn" class="btn btn-secondary">
+                    <i class="fas fa-copy"></i> Copiar
+                </button>
+                <button id="replace-text-btn" class="btn btn-primary">
+                    <i class="fas fa-check"></i> Substituir Original
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
